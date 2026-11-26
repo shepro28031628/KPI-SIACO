@@ -344,7 +344,8 @@ function parseNestedTable(cell) {
 
 function formatModoTransporte(val) {
   if (typeof val !== 'string') return val;
-  return /^NO\s*APLI[CZ]A$/i.test(val.trim()) ? 'ZF' : val;
+  // El REPORTE ha usado "NO APLICA" y luego "ZONA FRANCA" para el mismo modo: se normaliza a 'ZF' (tab_dtas.js depende de ello)
+  return /^(NO\s*APLI[CZ]A|ZONA\s*FRANCA)$/i.test(val.trim()) ? 'ZF' : val;
 }
 
 function parseReporteHTML(htmlStr) {

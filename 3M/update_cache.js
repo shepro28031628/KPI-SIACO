@@ -63,6 +63,8 @@ async function updateCache() {
   const patchedAppJs = 'const XLSX = window.XLSX;\n' + appJsCode
     .replace('a.click();', 'console.log("Mock download triggered");')
     .replace('function autoLoad() {', 'function autoLoad() { return false; ') // Force skip autoload
+    // El corte de visualización (hideFrom) es solo para el navegador: la caché debe guardar todos los datos
+    .replace('applyCutoff() {', 'applyCutoff() { return; ')
     + '\nwindow.capturedApp = App;\nwindow.capturedUploader = Uploader;\nwindow.capturedLocalDB = LocalDB;\n';
 
   dom.window.eval(patchedAppJs);

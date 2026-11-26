@@ -1330,7 +1330,7 @@ window.getYearsForRows = getYearsForRows;
       },
       // Corte de visualización: no se muestra ningún dato con fecha igual o posterior a este día.
       // Para mostrar todo de nuevo, poner hideFrom = null (los Excel y default_data.js no se modifican).
-      hideFrom: null,   // sin corte (antes: new Date(2026, 9, 1) = 1 de octubre de 2026)
+      hideFrom: new Date(2026, 10, 1),   // 1 de noviembre de 2026 (oculta noviembre por ahora)
       applyCutoff() {
         const cut = this.hideFrom;
         if (!(cut instanceof Date) || isNaN(cut) || !App.raw) return;
@@ -1341,7 +1341,8 @@ window.getYearsForRows = getYearsForRows;
         if (Array.isArray(App.raw.indicadores)) {
           App.raw.indicadores = App.raw.indicadores.filter(r => !isCut(r['fechaaperturado']));
           const derivadosLevante = ['tiempoagilidad', 'tiempolevantellegada', 'tiempofacturacion', 'cumpleagilidad',
-            'cumplefacturacion', 'responsableagilidad', 'justificacionagilidad', 'responsablefacturacion', 'justificacionfacturacion'];
+            'cumplefacturacion', 'responsableagilidad', 'justificacionagilidad', 'responsablefacturacion', 'justificacionfacturacion',
+            'tiempoinspeccion', 'cumpleinspeccion', 'detalleinspeccion', 'justificacioninspeccion'];
           App.raw.indicadores.forEach(r => {
             if (isCut(r['fechadelevante'])) {
               r['fechadelevante'] = 'PENDIENTE';

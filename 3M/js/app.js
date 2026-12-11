@@ -1330,7 +1330,7 @@ window.getYearsForRows = getYearsForRows;
       },
       // Corte de visualización: no se muestra ningún dato con fecha igual o posterior a este día.
       // Para mostrar todo de nuevo, poner hideFrom = null (los Excel y default_data.js no se modifican).
-      hideFrom: new Date(2026, 10, 1),   // 1 de noviembre de 2026 (oculta noviembre por ahora)
+      hideFrom: new Date(2026, 11, 1),   // 1 de diciembre de 2026 (se muestra hasta el 30 de noviembre)
       applyCutoff() {
         const cut = this.hideFrom;
         if (!(cut instanceof Date) || isNaN(cut) || !App.raw) return;

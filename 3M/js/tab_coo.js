@@ -16,8 +16,14 @@ ChartManager.renderCOO = function() {
 
   // 1. Opciones únicas
   const monthOrder = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  // Un mes puede traer año ("noviembre 2025") para distinguirlo del mismo mes de otro año: se ordena por mes y luego año
+  const mesKey = (s) => {
+    const m = s.match(/^(\S+)\s+(\d{4})$/);
+    return m ? [monthOrder.indexOf(m[1]), Number(m[2])] : [monthOrder.indexOf(s), 9999];
+  };
   const uniqueMes = [...new Set(allCooRows.map(r => (r['mes'] || '').toString().toLowerCase().trim()).filter(Boolean))].sort((a, b) => {
-    return monthOrder.indexOf(a) - monthOrder.indexOf(b);
+    const [ma, ya] = mesKey(a), [mb, yb] = mesKey(b);
+    return (ma - mb) || (ya - yb);
   });
   const uniquePais = [...new Set(allCooRows.map(r => r['paisdeorigen']).filter(Boolean))].sort();
   const uniqueSub = [...new Set(allCooRows.map(r => r['subpartida']).filter(Boolean))].sort();
